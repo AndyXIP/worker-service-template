@@ -220,3 +220,4 @@ __marimo__/
 # Local-only overrides (e.g. .env.local, settings.local.json)
 *.local
 *.local.*
+!.mise/config.local.toml.example

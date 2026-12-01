@@ -1,6 +1,6 @@
 # worker-service-template
 
-![Status](https://img.shields.io/badge/Status-Template-blue) ![Python](https://img.shields.io/badge/Python-3.13+-3776AB?logo=python&logoColor=white) ![FastAPI](https://img.shields.io/badge/FastAPI-0.139+-009688?logo=fastapi&logoColor=white) ![Pydantic](https://img.shields.io/badge/Pydantic-2-E92063?logo=pydantic&logoColor=white) ![structlog](https://img.shields.io/badge/structlog-JSON%20logging-black) ![License](https://img.shields.io/badge/License-MIT-green)
+![Status](https://img.shields.io/badge/Status-Template-blue) ![Python](https://img.shields.io/badge/Python-3.14+-3776AB?logo=python&logoColor=white) ![FastAPI](https://img.shields.io/badge/FastAPI-0.165+-009688?logo=fastapi&logoColor=white) ![Pydantic](https://img.shields.io/badge/Pydantic-2-E92063?logo=pydantic&logoColor=white) ![structlog](https://img.shields.io/badge/structlog-JSON%20logging-black) ![License](https://img.shields.io/badge/License-MIT-green)
 
 A message/task-queue worker service template — async processing off the
 request path, triggered by messages rather than HTTP calls. Clone it, delete
@@ -50,7 +50,7 @@ request path" in practice.
 
 - **Layered architecture** — domain entities, message schemas, repositories,
   and services are cleanly separated; consumers stay thin handlers.
-- **Typed configuration** — `pydantic-settings` reads env vars / `.env`,
+- **Typed configuration** — `pydantic-settings` reads env vars (set locally via mise),
   validated at startup.
 - **Structured JSON logging** — `structlog`, one structured log line per
   message processed (id, type, attempt, outcome, duration).
@@ -131,8 +131,10 @@ worker-service-template/
 │   └── SECURITY.md            # placeholder — how to report a vulnerability
 ├── .claude/settings.json      # Claude Code permissions allowlist (project-shared, not personal)
 ├── .mise/
-│   ├── config.toml            # pinned Python/uv versions, `enter` hook (uv sync + pre-commit install)
-│   └── tasks/                 # dev, check, fix, test, test-unit, typecheck, build
+│   ├── config.toml            # pinned Python/uv versions, venv (named after repo dir), `enter` hook (uv sync + pre-commit install)
+│   ├── config.local.toml.example  # local env overrides template (copy to config.local.toml)
+│   ├── mise.lock              # tool checksums/URLs per platform — `mise lock` after bumping versions
+│   └── tasks.toml             # dev, check, fix, test, test-unit, typecheck, build
 ├── docs/                      # detail linked from CLAUDE.md: architecture, commands, testing, ci, security
 ├── src/
 │   ├── main.py                # worker entrypoint + composition root
@@ -151,7 +153,6 @@ worker-service-template/
 │   ├── unit/                  # fast, isolated per-layer tests
 │   └── integration/           # dispatch loop (test_processing.py) + health app (test_health.py)
 ├── CLAUDE.md                  # guidance for Claude Code / agents (short, links into docs/)
-├── .env.example               # documents Settings fields
 ├── Dockerfile                 # multi-stage, non-root, HEALTHCHECK
 ├── .pre-commit-config.yaml
 ├── pyproject.toml
@@ -162,7 +163,7 @@ worker-service-template/
 
 ## Getting Started
 
-**Prerequisite:** [mise](https://mise.jdx.dev/) — see its site for install instructions for your platform.
+**Prerequisite:** [mise](https://mise.jdx.dev/) 2026.12.0+ — see its site for install instructions for your platform.
 
 `cd` into the repo — mise's `enter` hook auto-runs `uv sync` and installs the
 pre-commit hooks. Then:
@@ -180,8 +181,9 @@ structured logs. The health check is available at
 ## Configuration
 
 All configuration is loaded from environment variables via `pydantic-settings`
-(`src/core/config.py`). See `.env.example` for a ready-to-copy template — all
-fields have defaults, so `.env` is optional.
+(`src/core/config.py`). Locally, mise sets them: copy `.mise/config.local.toml.example`
+to `.mise/config.local.toml` (gitignored) to override any — all fields have
+defaults, so it's optional.
 
 | Variable | Default | Description |
 |---|---|---|
@@ -207,9 +209,7 @@ its `MessageQueue`. The two example message types:
 ```python
 from core.queue import Message
 
-await queue.publish(
-    Message(type="item.create", payload={"name": "Widget", "price": 9.99})
-)
+await queue.publish(Message(type="item.create", payload={"name": "Widget", "price": 9.99}))
 await queue.publish(Message(type="item.delete", payload={"item_id": str(some_id)}))
 ```
 

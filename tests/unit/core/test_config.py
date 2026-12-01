@@ -4,7 +4,7 @@ from core.config import Settings, get_settings
 
 
 def test_defaults() -> None:
-    settings = Settings(_env_file=None)
+    settings = Settings()
 
     assert settings.app_name == "worker-service-template"
     assert settings.environment == "local"
@@ -21,7 +21,7 @@ def test_reads_overrides_from_env(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setenv("PORT", "9000")
     monkeypatch.setenv("MAX_DELIVERY_ATTEMPTS", "5")
 
-    settings = Settings(_env_file=None)
+    settings = Settings()
 
     assert settings.app_name == "my-service"
     assert settings.environment == "production"

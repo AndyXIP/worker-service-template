@@ -1,5 +1,7 @@
-ARG PYTHON_VERSION=3.13.14
-ARG UV_VERSION=0.11.27
+# check=skip=InvalidDefaultArgInFrom
+# No defaults on purpose: versions come from .mise/config.toml via `mise run build`
+ARG PYTHON_VERSION
+ARG UV_VERSION
 
 FROM ghcr.io/astral-sh/uv:${UV_VERSION} AS uv
 
@@ -11,7 +13,11 @@ COPY pyproject.toml uv.lock ./
 RUN uv sync --frozen --no-dev
 
 FROM python:${PYTHON_VERSION}-alpine AS final
-RUN adduser -D app
+# Pull in Alpine security fixes not yet in the base image, and remove pip:
+# it is unused at runtime and its vendored deps get flagged by Trivy
+RUN apk upgrade --no-cache \
+    && adduser -D app \
+    && rm -rf /usr/local/bin/pip* /usr/local/lib/python*/site-packages/pip* /usr/local/lib/python*/ensurepip
 WORKDIR /app
 
 COPY --from=build --chown=app:app /app/.venv ./.venv
