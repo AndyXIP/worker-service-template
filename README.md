@@ -1,6 +1,6 @@
 # worker-service-template
 
-![Status](https://img.shields.io/badge/Status-Template-blue) ![Python](https://img.shields.io/badge/Python-3.13+-3776AB?logo=python&logoColor=white) ![FastAPI](https://img.shields.io/badge/FastAPI-0.139+-009688?logo=fastapi&logoColor=white) ![Pydantic](https://img.shields.io/badge/Pydantic-2-E92063?logo=pydantic&logoColor=white) ![structlog](https://img.shields.io/badge/structlog-JSON%20logging-black) ![License](https://img.shields.io/badge/License-MIT-green)
+![Status](https://img.shields.io/badge/Status-Template-blue) ![Python](https://img.shields.io/badge/Python-3.14+-3776AB?logo=python&logoColor=white) ![FastAPI](https://img.shields.io/badge/FastAPI-0.165+-009688?logo=fastapi&logoColor=white) ![Pydantic](https://img.shields.io/badge/Pydantic-2-E92063?logo=pydantic&logoColor=white) ![structlog](https://img.shields.io/badge/structlog-JSON%20logging-black) ![License](https://img.shields.io/badge/License-MIT-green)
 
 A message/task-queue worker service template — async processing off the
 request path, triggered by messages rather than HTTP calls. Clone it, delete
