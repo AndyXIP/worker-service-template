@@ -132,7 +132,7 @@ worker-service-template/
 ├── .claude/settings.json      # Claude Code permissions allowlist (project-shared, not personal)
 ├── .mise/
 │   ├── config.toml            # pinned Python/uv versions, `enter` hook (uv sync + pre-commit install)
-│   └── tasks/                 # dev, check, fix, test, test-unit, typecheck, build
+│   └── tasks.toml             # dev, check, fix, test, test-unit, typecheck, build
 ├── docs/                      # detail linked from CLAUDE.md: architecture, commands, testing, ci, security
 ├── src/
 │   ├── main.py                # worker entrypoint + composition root
