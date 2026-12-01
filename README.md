@@ -163,7 +163,7 @@ worker-service-template/
 
 ## Getting Started
 
-**Prerequisite:** [mise](https://mise.jdx.dev/) — see its site for install instructions for your platform.
+**Prerequisite:** [mise](https://mise.jdx.dev/) 2026.12.0+ — see its site for install instructions for your platform.
 
 `cd` into the repo — mise's `enter` hook auto-runs `uv sync` and installs the
 pre-commit hooks. Then:
@@ -209,9 +209,7 @@ its `MessageQueue`. The two example message types:
 ```python
 from core.queue import Message
 
-await queue.publish(
-    Message(type="item.create", payload={"name": "Widget", "price": 9.99})
-)
+await queue.publish(Message(type="item.create", payload={"name": "Widget", "price": 9.99}))
 await queue.publish(Message(type="item.delete", payload={"item_id": str(some_id)}))
 ```
 
