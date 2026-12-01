@@ -13,7 +13,11 @@ COPY pyproject.toml uv.lock ./
 RUN uv sync --frozen --no-dev
 
 FROM python:${PYTHON_VERSION}-alpine AS final
-RUN adduser -D app
+# Pull in Alpine security fixes not yet in the base image, and remove pip:
+# it is unused at runtime and its vendored deps get flagged by Trivy
+RUN apk upgrade --no-cache \
+    && adduser -D app \
+    && rm -rf /usr/local/bin/pip* /usr/local/lib/python*/site-packages/pip* /usr/local/lib/python*/ensurepip
 WORKDIR /app
 
 COPY --from=build --chown=app:app /app/.venv ./.venv
