@@ -50,7 +50,7 @@ request path" in practice.
 
 - **Layered architecture** — domain entities, message schemas, repositories,
   and services are cleanly separated; consumers stay thin handlers.
-- **Typed configuration** — `pydantic-settings` reads env vars / `.env`,
+- **Typed configuration** — `pydantic-settings` reads env vars (set locally via mise),
   validated at startup.
 - **Structured JSON logging** — `structlog`, one structured log line per
   message processed (id, type, attempt, outcome, duration).
@@ -131,7 +131,9 @@ worker-service-template/
 │   └── SECURITY.md            # placeholder — how to report a vulnerability
 ├── .claude/settings.json      # Claude Code permissions allowlist (project-shared, not personal)
 ├── .mise/
-│   ├── config.toml            # pinned Python/uv versions, `enter` hook (uv sync + pre-commit install)
+│   ├── config.toml            # pinned Python/uv versions, venv (named after repo dir), `enter` hook (uv sync + pre-commit install)
+│   ├── config.local.toml.example  # local env overrides template (copy to config.local.toml)
+│   ├── mise.lock              # tool checksums/URLs per platform — `mise lock` after bumping versions
 │   └── tasks.toml             # dev, check, fix, test, test-unit, typecheck, build
 ├── docs/                      # detail linked from CLAUDE.md: architecture, commands, testing, ci, security
 ├── src/
@@ -151,7 +153,6 @@ worker-service-template/
 │   ├── unit/                  # fast, isolated per-layer tests
 │   └── integration/           # dispatch loop (test_processing.py) + health app (test_health.py)
 ├── CLAUDE.md                  # guidance for Claude Code / agents (short, links into docs/)
-├── .env.example               # documents Settings fields
 ├── Dockerfile                 # multi-stage, non-root, HEALTHCHECK
 ├── .pre-commit-config.yaml
 ├── pyproject.toml
@@ -180,8 +181,9 @@ structured logs. The health check is available at
 ## Configuration
 
 All configuration is loaded from environment variables via `pydantic-settings`
-(`src/core/config.py`). See `.env.example` for a ready-to-copy template — all
-fields have defaults, so `.env` is optional.
+(`src/core/config.py`). Locally, mise sets them: copy `.mise/config.local.toml.example`
+to `.mise/config.local.toml` (gitignored) to override any — all fields have
+defaults, so it's optional.
 
 | Variable | Default | Description |
 |---|---|---|

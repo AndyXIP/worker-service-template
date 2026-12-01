@@ -10,7 +10,7 @@ from core.logging import configure_logging
 def test_configure_logging_emits_json_in_non_local_environments(
     capsys: pytest.CaptureFixture[str],
 ) -> None:
-    configure_logging(Settings(environment="staging", _env_file=None))
+    configure_logging(Settings(environment="staging"))
 
     structlog.get_logger("test").info("hello", foo="bar")
 

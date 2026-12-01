@@ -1,0 +1,9 @@
+# Copy to .mise/config.local.toml (gitignored) to override settings locally.
+# All settings have defaults (see src/core/config.py), so this is optional.
+[env]
+# APP_NAME = "worker-service-template"
+# ENVIRONMENT = "local"
+# LOG_LEVEL = "INFO"
+# DEBUG = "false"
+# PORT = "8000"
+# MAX_DELIVERY_ATTEMPTS = "3"
