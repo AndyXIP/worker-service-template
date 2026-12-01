@@ -1,5 +1,7 @@
-ARG PYTHON_VERSION=3.13.14
-ARG UV_VERSION=0.11.27
+# check=skip=InvalidDefaultArgInFrom
+# No defaults on purpose: versions come from .mise/config.toml via `mise run build`
+ARG PYTHON_VERSION
+ARG UV_VERSION
 
 FROM ghcr.io/astral-sh/uv:${UV_VERSION} AS uv
 
