@@ -17,7 +17,7 @@ run = "ty check src/"
 [fix]
 description = "Fix linting and formatting issues"
 # Always format, but still fail if unfixable lint errors remain
-run = "ruff check . --fix; status=$?; ruff format .; exit $status"
+run = "ruff check . --fix || rc=$?; ruff format .; exit ${rc:-0}"
 
 [test]
 description = "Run tests"
